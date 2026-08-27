@@ -1,0 +1,78 @@
+/* =========================================================
+   LAYOUT.CSS
+   Grid + Flexbox layout decisions
+========================================================= */
+
+.hero__content,
+.hero__visual,
+.about__content,
+.contact__intro,
+.contact-form {
+    min-width: 0;
+}
+
+/* CSS Grid is intentionally used for the primary page compositions. */
+.hero {
+    grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr);
+}
+
+.about__grid {
+    grid-template-columns: .75fr 1.25fr;
+}
+
+.skills__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.approach__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.contact {
+    grid-template-columns: .9fr 1.1fr;
+}
+
+/* Flexbox is used for navigation, actions, tags and small components. */
+.navbar,
+.navbar__links,
+.hero__actions,
+.hero__meta,
+.project-card__tags,
+.hero-card__top {
+    display: flex;
+    align-items: center;
+}
+
+@media (max-width: 950px) {
+    .hero,
+    .about__grid,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .skills__grid,
+    .approach__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .skills__grid,
+    .projects__grid,
+    .approach__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card--featured {
+        grid-row: auto;
+    }
+
+    .project-card--wide {
+        grid-column: auto;
+        grid-template-columns: 1fr;
+    }
+}
